@@ -55,19 +55,8 @@ function generarFichasPropuestasComerciales() {
       colPlantillaIdx = headers.findIndex(h => h.includes("plantilla"));
     }
 
-    if (colPlantillaIdx === -1) {
-      let colMantenimiento = headers.findIndex(h => h.includes("mantenimiento"));
-      let targetCol = colMantenimiento !== -1 ? colMantenimiento + 1 : headers.length;
-      sheetPropCom.insertColumnAfter(targetCol);
-      sheetPropCom.getRange(headerRowIdx + 1, targetCol + 1)
-        .setValue("Plantillas")
-        .setFontWeight("bold")
-        .setHorizontalAlignment("center");
-
-      rawData = sheetPropCom.getDataRange().getDisplayValues();
-      headers = rawData[headerRowIdx].map(h => h.toString().trim().toLowerCase());
-      colPlantillaIdx = headers.indexOf("plantillas");
-    }
+    // Priorizar únicamente la columna 'plantillas' (plural) donde están los enlaces
+    colPlantillaIdx = headers.indexOf("plantillas");
 
     const col = {
       partida:       headers.indexOf("partida"),
